@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Todo{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block extra_css %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1419 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1f2e 0%, #232a3e 100%);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border: 2px solid #2a3550;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            color: #5fb37c;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(95, 179, 124, 0.2);
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #5fb37c;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #5fb37c;
+            border: 2px solid #5fb37c;
+            box-shadow: 0 8px 20px rgba(95, 179, 124, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            box-shadow: 0 12px 30px rgba(95, 179, 124, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #3d1e1e 0%, #5c2e2e 100%);
+            color: #d4724a;
+            border: 2px solid #d4724a;
+            box-shadow: 0 8px 20px rgba(212, 114, 74, 0.15);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #5c2e2e 0%, #7a3f3f 100%);
+            box-shadow: 0 12px 30px rgba(212, 114, 74, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #1a3a2a 0%, #2a4a3a 100%);
+            color: #7fd3a0;
+            border: 2px solid #7fd3a0;
+            box-shadow: 0 8px 20px rgba(127, 211, 160, 0.15);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #2a4a3a 0%, #3a5a4a 100%);
+            box-shadow: 0 12px 30px rgba(127, 211, 160, 0.3);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 2px solid #3a4a5a;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #1a1f2e;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #5fb37c;
+            background: #222733;
+            box-shadow: 0 0 0 4px rgba(95, 179, 124, 0.1);
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        .form-input::placeholder {
+            color: #7a8a9a;
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #5fb37c;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .error {
+            color: #d4724a;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: #7fd3a0;
+            font-size: 0.95rem;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            color: #e0e0e0;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+    </style>
+    {% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{% extends 'todos/base.html' %}
+{% block title %}Todos{% endblock %}
+{% block extra_css %}
+<style>
+    .todos-container {
+        max-width: 800px;
+        margin: 30px auto;
+    }
+
+    .todo-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 20px;
+        border: none;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, #1a1f2e 0%, #232a3e 100%);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+        border-left: 5px solid #5fb37c;
+    }
+
+    .todo-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(95, 179, 124, 0.15);
+        border-left-color: #d4724a;
+    }
+
+    .todo-item.completed {
+        background: linear-gradient(135deg, #1a2a2a 0%, #1a3a2a 100%);
+        opacity: 0.7;
+        border-left-color: #7fd3a0;
+    }
+
+    .todo-content {
+        flex: 1;
+        cursor: pointer;
+    }
+
+    .todo-content button {
+        width: 100%;
+        text-align: left;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .todo-item.completed .title {
+        text-decoration: line-through;
+        color: #7a8a9a;
+    }
+
+    .title {
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        font-weight: 600;
+        color: #5fb37c;
+        font-size: 1.1rem;
+        letter-spacing: 0.3px;
+    }
+
+    .description {
+        font-size: 0.95rem;
+        color: #a0b0c0;
+        margin-top: 8px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-left: 15px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #7a8a9a;
+        padding: 60px 30px;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 1.1rem;
+    }
+
+    .empty p {
+        font-size: 1.2rem;
+        color: #a0b0c0;
+        font-weight: 500;
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #3d1e1e 0%, #5c2e2e 100%);
+        color: #d4724a;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        box-shadow: 0 4px 12px rgba(212, 114, 74, 0.2);
+        border: 1px solid #d4724a;
+    }
+
+    .btn-danger:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(212, 114, 74, 0.4);
+        background: linear-gradient(135deg, #5c2e2e 0%, #7a3f3f 100%);
+    }
+
+    .add-button-wrapper {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .add-button-wrapper .btn {
+        padding: 14px 32px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<h1>My Todos</h1>
+<div class="add-button-wrapper">
+    <a href="{% url 'todo_create' %}" class="btn btn-primary">
+        + Create Todo
+    </a>
+</div>
+<div class="todos-container">
+    {% if todos %}
+        {% for todo in todos %}
+        <div class="todo-item {% if todo.completed %}completed{% endif %}">
+            <form method="post" action="{% url 'todo_toggle' todo.id %}" class="todo-content">
+                {% csrf_token %}
+                <button type="submit">
+                    <div>
+                        <span class="title">
+                            {{ todo.title }}
+                        </span>
+                        {% if todo.description %}
+                        <div class="description">{{ todo.description }}</div>
+                        {% endif %}
+                    </div>
+                </button>
+            </form>
+            <div class="actions">
+                <a href="{% url 'todo_delete' todo.id %}" class="btn btn-danger">Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <p>No todos yet! Add one to get started.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

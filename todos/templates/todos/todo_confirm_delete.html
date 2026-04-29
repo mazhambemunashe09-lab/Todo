@@ -1,0 +1,68 @@
+{% extends 'todos/base.html' %}
+{% block title %}Delete Todo{% endblock %}
+{% block extra_css %}
+<style>
+    .delete-container {
+        max-width: 600px;
+    }
+
+    .confirmation {
+        background: linear-gradient(135deg, #2a1a1a 0%, #3a2a2a 50%, #2a1f1f 100%);
+        border: 3px solid #d4724a;
+        padding: 40px 30px;
+        border-radius: 15px;
+        margin: 30px 0;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .confirmation p {
+        color: #b8b8b8;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .confirmation h3 {
+        font-family: 'Poppins', sans-serif;
+        color: #d4724a;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-top: 10px;
+        text-shadow: 0 2px 8px rgba(212, 114, 74, 0.3);
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .button-group .btn {
+        flex: 1;
+        text-align: center;
+        min-width: 180px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="delete-container">
+    <h1>Delete Todo?</h1>
+    <div class="confirmation">
+        <p>Are you sure you want to delete this todo?</p>
+        <h3>{{ todo.title }}</h3>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="button-group">
+            <button type="submit" class="btn btn-danger">Confirm</button>
+            <a href="{% url 'todo_list' %}" class="btn btn-primary">Go Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
